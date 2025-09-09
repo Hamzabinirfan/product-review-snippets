@@ -1,0 +1,42 @@
+# Shopify App Configuration
+# Docs: https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "134917d66ae0fa06244718a334fdbd68"
+name = "Product Review Snippets"
+application_url = "https://localhost:3000"
+embedded = true
+handle = "product-review-snippets"
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true
+
+[access_scopes]
+scopes = "write_products"
+
+[auth]
+redirect_urls = [
+  "https://localhost:3000/auth/callback",
+  "https://localhost:3000/auth/shopify/callback",
+  "https://localhost:3000/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2025-07"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/uninstalled"]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/scopes_update"]
+  uri = "/webhooks/app/scopes_update"
+
+[pos]
+embedded = false
+
+[extensions]
+  [extensions.review-snippet-block]
+  type = "theme_app_extension"
+  name = "Review Snippet Block"
+  path = "review-snippet-block"
